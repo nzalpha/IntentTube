@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Blocker</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      width: 220px;
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      color: #1a1a1a;
+      background: #fff;
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+    .status.blocked {
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+    .status.unblocked {
+      background: #f0fdf4;
+      color: #15803d;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status.blocked .status-dot { background: #dc2626; }
+    .status.unblocked .status-dot { background: #22c55e; }
+    button {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #fff;
+      background: #2563eb;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <div class="status unblocked" id="status" aria-live="polite">
+    <span class="status-dot" aria-hidden="true"></span>
+    <span id="statusText">Unblocked</span>
+  </div>
+  <button type="button" id="toggle" aria-label="Toggle YouTube block">Block YouTube</button>
+  <script src="popup.js"></script>
+</body>
+</html>
