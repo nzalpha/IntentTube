@@ -40,21 +40,36 @@ function getBlockRules() {
 }
 
 /**
+ * Remove any existing dynamic rules from previous versions before applying
+ * the currently supported rules. This prevents stale/invalid rules from
+ * breaking updates (e.g. malformed legacy regexFilter rules).
+ */
+async function resetDynamicRules() {
+  const existingRules = await chrome.declarativeNetRequest.getDynamicRules();
+  if (existingRules.length === 0) {
+    return;
+  }
+
+  await chrome.declarativeNetRequest.updateDynamicRules({
+    addRules: [],
+    removeRuleIds: existingRules.map((rule) => rule.id)
+  });
+}
+
+/**
  * Apply or remove blocking rules based on enabled state.
  * @param {boolean} enabled - Whether YouTube should be blocked
  */
 async function setBlockState(enabled) {
+  await resetDynamicRules();
+
   if (enabled) {
     await chrome.declarativeNetRequest.updateDynamicRules({
       addRules: getBlockRules(),
       removeRuleIds: []
     });
-  } else {
-    await chrome.declarativeNetRequest.updateDynamicRules({
-      addRules: [],
-      removeRuleIds: RULE_IDS
-    });
   }
+
   await chrome.storage.local.set({ [STORAGE_KEY]: enabled });
 }
 
