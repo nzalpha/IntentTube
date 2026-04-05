@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "YouTube Blocker",
-  "description": "Block or unblock YouTube access with a single click",
-  "version": "1.0.0",
+  "description": "Block YouTube, with optional allow-list for specific videos",
+  "version": "1.1.0",
   "permissions": [
     "storage",
     "declarativeNetRequest"

@@ -9,7 +9,7 @@
       box-sizing: border-box;
     }
     body {
-      width: 220px;
+      width: 280px;
       margin: 0;
       padding: 16px;
       font-family: system-ui, -apple-system, sans-serif;
@@ -42,6 +42,7 @@
     }
     .status.blocked .status-dot { background: #dc2626; }
     .status.unblocked .status-dot { background: #22c55e; }
+
     button {
       width: 100%;
       padding: 10px 14px;
@@ -59,6 +60,105 @@
     button:active {
       transform: scale(0.98);
     }
+
+    .section-title {
+      margin: 16px 0 8px;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .allow-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .allow-row input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .allow-row button {
+      width: auto;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    .hint {
+      margin: 0 0 10px;
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .error {
+      margin: 0 0 8px;
+      color: #b91c1c;
+      font-size: 12px;
+      min-height: 16px;
+    }
+
+    .allowed-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      max-height: 140px;
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    .allowed-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 12px;
+    }
+
+    .allowed-list li:last-child {
+      border-bottom: none;
+    }
+
+    .allowed-list a {
+      color: #1d4ed8;
+      text-decoration: none;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .allowed-list a:hover {
+      text-decoration: underline;
+    }
+
+    .remove-btn {
+      width: auto;
+      background: #ef4444;
+      padding: 6px 8px;
+      font-size: 11px;
+    }
+
+    .remove-btn:hover {
+      background: #dc2626;
+    }
+
+    .empty-state {
+      color: #64748b;
+      padding: 10px;
+      text-align: center;
+      font-size: 12px;
+    }
   </style>
 </head>
 <body>
@@ -67,6 +167,18 @@
     <span id="statusText">Unblocked</span>
   </div>
   <button type="button" id="toggle" aria-label="Toggle YouTube block">Block YouTube</button>
+
+  <p class="section-title">Allowed videos</p>
+  <p class="hint">Add a YouTube video link (or ID). When blocking is on, only these direct video links will open.</p>
+
+  <p class="error" id="error" aria-live="polite"></p>
+  <div class="allow-row">
+    <input id="allowInput" type="text" placeholder="https://www.youtube.com/watch?v=..." aria-label="Allowed video link">
+    <button type="button" id="addAllowed" aria-label="Add allowed video">Add</button>
+  </div>
+
+  <ul class="allowed-list" id="allowedList" aria-live="polite"></ul>
+
   <script src="popup.js"></script>
 </body>
 </html>
