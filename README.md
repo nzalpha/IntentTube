@@ -1,79 +1,94 @@
-# YouTube Blocker – Chrome Extension (Manifest V3)
+# 🚫 IntentTube – Block YouTube Distractions
 
-A minimal Chrome extension that blocks or unblocks YouTube (youtube.com and m.youtube.com) and redirects blocked requests to a local page. State is persisted and toggled via the popup.
+YouTube is an incredible learning platform — but it’s also **one of the most addictive rabbit holes** on the internet.
 
-## Features
+You open it and suddenly 2 hours are gone.
 
-- **Block / unblock** YouTube and m.youtube.com
-- **Redirect** blocked main-frame requests to a local `blocked.html` page
-- **Toggle** via extension popup with immediate UI update
-- **Persisted state** using `chrome.storage.local`
-- **Declarative rules** via `declarativeNetRequest` (no host injection)
+**IntentTube** helps you take back control.
 
-## Permissions
+---
 
-| Permission | Purpose |
-|------------|--------|
-| `storage` | Persist block/unblock state across sessions and restarts |
-| `declarativeNetRequest` | Add/remove redirect rules for YouTube without injecting scripts |
-| `*://*.youtube.com/*`, `*://www.youtube.com/*`, `*://m.youtube.com/*` (host) | Required so the extension can declare redirect rules for these origins |
+## 🎯 What it does
 
-No broad “read/write all data” permissions; no content scripts or code injection on pages.
+- 🚫 Blocks YouTube completely (homepage, feed, Shorts, recommendations)
+- ✅ Allows only **direct video links** (e.g. from school, courses, or shared resources)
+- 🧠 Encourages **intentional watching**, not mindless scrolling
 
-## Folder structure
+---
 
-```
-youtubeblock/
-├── manifest.json
-├── background.js
-├── popup.html
-├── popup.js
-├── blocked.html
-├── icons/
-│   ├── icon16.png
-│   ├── icon48.png
-│   └── icon128.png
-└── README.md
-```
+## ⚡ Why use this?
 
-## How to load the extension in Chrome
+YouTube’s algorithm is designed to:
+- Keep you scrolling  
+- Show endless recommendations  
+- Distract you from your original purpose  
 
-1. **Open the extensions page**
-   - Go to `chrome://extensions/`
-   - Or: Menu (⋮) → **Extensions** → **Manage Extensions**
+This extension flips that model:
 
-2. **Enable Developer mode**
-   - Turn on **Developer mode** (toggle in the top-right).
+👉 **You decide what to watch — not the algorithm**
 
-3. **Load the extension**
-   - Click **Load unpacked**.
-   - Select the `youtubeblock` folder (the one that contains `manifest.json`).
-   - The extension should appear in the list with name **YouTube Blocker**.
+---
 
-4. **Pin the icon (optional)**
-   - Click the puzzle icon in the toolbar → find **YouTube Blocker** → pin it for quick access.
+## 🧩 How it works
 
-5. **Test**
-   - With blocking **on**: open `https://www.youtube.com` or `https://m.youtube.com`; you should be redirected to the “YouTube is blocked” page.
-   - With blocking **off**: YouTube should load normally.
-   - Use the popup to switch between **Block YouTube** and **Unblock YouTube** and confirm the status and behavior update immediately.
+- Blocks all navigation to:
+  - `youtube.com`
+  - `/feed`, `/shorts`, etc.
+- Allows only:
+  - `youtube.com/watch?v=...`
 
-## Usage
+So:
+- ❌ Browsing → blocked  
+- ✅ Specific video → allowed  
 
-- **Block**: Click the extension icon → click **Block YouTube**. Status shows “Blocked”.
-- **Unblock**: Click the extension icon → click **Unblock YouTube**. Status shows “Unblocked”.
-- Blocked visits to YouTube (or m.youtube.com) are redirected to the built-in blocked page; unblock via the popup as above.
+---
 
-## Security and behavior
+## 🚀 Installation (Developer Mode)
 
-- **Manifest V3** only; uses a **service worker** (`background.js`), no persistent background page.
-- **Declarative net request** only; no `webRequest` or blocking of arbitrary URLs beyond the declared YouTube hosts.
-- **Minimal permissions**: storage + declarativeNetRequest + the listed YouTube host permissions.
-- No remote scripts or external dependencies; all logic is in the provided files.
+1. Clone the repo  
+2. Open Chrome → `chrome://extensions/`  
+3. Enable **Developer Mode**  
+4. Click **Load unpacked**  
+5. Select this project folder  
 
-## Replacing icons
+---
 
-The repo includes small placeholder PNGs. To use your own:
+## 🧪 Example
 
-- Replace `icons/icon16.png`, `icons/icon48.png`, and `icons/icon128.png` with PNGs of the corresponding sizes (16×16, 48×48, 128×128).
-- Reload the extension at `chrome://extensions/` (click the refresh icon on the extension card).
+| Action | Result |
+|--------|--------|
+| Open YouTube homepage | ❌ Blocked |
+| Click random recommendations | ❌ Blocked |
+| Open course video link | ✅ Allowed |
+
+---
+
+## 💡 Philosophy
+
+> Tools shouldn’t control your attention.  
+> You should.
+
+IntentTube is built to help you:
+- Stay focused  
+- Learn with purpose  
+- Avoid digital addiction  
+
+---
+
+## 🔒 Future Ideas
+
+- Whitelist specific channels  
+- Daily watch limits  
+- Focus mode schedules  
+
+---
+
+## 🤝 Contributing
+
+PRs welcome! Feel free to improve logic, UI, or add features.
+
+---
+
+## ⭐ If this helped you
+
+Give it a star and share it with someone who’s stuck in the YouTube rabbit hole 🙂
